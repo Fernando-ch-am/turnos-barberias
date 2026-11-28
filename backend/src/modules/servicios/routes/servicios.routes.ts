@@ -8,6 +8,8 @@ export const serviciosRouter = Router();
 
 serviciosRouter.get('/peluqueria/:peluqueriaId', controller.listarPorPeluqueria);
 
+serviciosRouter.get('/:id', controller.obtener);
+
 serviciosRouter.post(
     '/',
     requireAuth,

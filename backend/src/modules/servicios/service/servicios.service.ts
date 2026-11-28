@@ -27,3 +27,10 @@ export async function listarServiciosDePeluqueria(
 
     return serviciosRepo.listarActivosPorPeluqueria(peluqueriaId);
 }
+
+export async function obtenerServicio(id: number): Promise<ServicioResponseDTO> {
+    const servicio = await serviciosRepo.buscarPorId(id);
+    if (!servicio || !servicio.activo) throw AppError.notFound('El servicio no existe');
+
+    return servicio;
+}

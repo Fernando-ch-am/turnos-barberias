@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { AppError } from '../../../shared/errors/AppError';
-import { peluqueriaIdParamSchema } from '../dto/servicios.dto';
+import { idParamSchema, peluqueriaIdParamSchema } from '../dto/servicios.dto';
 import * as serviciosService from '../service/servicios.service';
 
 // POST /api/servicios
@@ -15,4 +15,10 @@ export async function listarPorPeluqueria(req: Request, res: Response) {
     const { peluqueriaId } = peluqueriaIdParamSchema.parse(req.params);
 
     res.json(await serviciosService.listarServiciosDePeluqueria(peluqueriaId));
+}
+
+export async function obtener(req: Request, res: Response) {
+    const { id } = idParamSchema.parse(req.params);
+
+    res.json(await serviciosService.obtenerServicio(id));
 }
