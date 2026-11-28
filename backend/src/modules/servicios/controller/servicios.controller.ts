@@ -22,3 +22,11 @@ export async function obtener(req: Request, res: Response) {
 
     res.json(await serviciosService.obtenerServicio(id));
 }
+
+export async function editar(req: Request, res: Response) {
+    if (!req.user) throw AppError.unauthorized();
+
+    const { id } = idParamSchema.parse(req.params);
+
+    res.json(await serviciosService.editarServicio(req.user.id, id, req.body));
+}

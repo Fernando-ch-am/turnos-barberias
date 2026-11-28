@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { requireAuth, requireRole } from '../../../shared/middlewares/auth';
 import { validate } from '../../../shared/middlewares/validate';
-import { crearServicioSchema } from '../dto/servicios.dto';
+import { crearServicioSchema, editarServicioSchema } from '../dto/servicios.dto';
 import * as controller from '../controller/servicios.controller';
 
 export const serviciosRouter = Router();
@@ -16,4 +16,12 @@ serviciosRouter.post(
     requireRole('profesional'),
     validate({ body: crearServicioSchema }),
     controller.crear,
+);
+
+serviciosRouter.patch(
+    '/:id',
+    requireAuth,
+    requireRole('profesional'),
+    validate({ body: editarServicioSchema }),
+    controller.editar,
 );

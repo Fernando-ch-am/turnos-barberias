@@ -29,3 +29,17 @@ export const peluqueriaIdParamSchema = z.object({
 export const idParamSchema = z.object({
     id: z.coerce.number().int().positive(),
 });
+
+export const editarServicioSchema = z
+    .object({
+        nombre: z.string().trim().min(1).max(45),
+        descripcion: z.string().trim().max(DESCRIPCION_MAX),
+        precio: z.number().positive(),
+        duracion: z.number().int().positive(),
+    })
+    .partial()
+    .refine((datos) => Object.keys(datos).length > 0, {
+        message: 'Tenés que enviar al menos un campo para editar',
+    });
+
+export type EditarServicioDTO = z.infer<typeof editarServicioSchema>;

@@ -1,5 +1,5 @@
 import { pool } from '../../../config/db';
-import type { CrearServicioDTO, ServicioResponseDTO } from '../dto/servicios.dto';
+import type { CrearServicioDTO, EditarServicioDTO, ServicioResponseDTO } from '../dto/servicios.dto';
 
 type ServicioRow = {
     id: number;
@@ -69,4 +69,22 @@ export async function listarActivosPorPeluqueria(
     [peluqueriaId],
     );
     return rows.map(toDTO);
+}
+
+export async function actualizar(
+    id: number,
+    data: EditarServicioDTO,
+    ): Promise<ServicioResponseDTO | null> {
+    const { rows } = await pool.query<ServicioRow>(
+        `UPDATE servicio
+        SET nombre = COALESCE($1, nombre),
+            descripcion = COALESCE($2, descripcion),
+            precio = COALESCE($3, precio),
+            duracion = COALESCE($4, duracion)
+        WHERE id = $5
+        RETURNING id, nombre, descripcion, precio, duracion,
+                (activo IS NOT FALSE) AS activo, peluqueria_id`,
+        [data.nombre ?? null, data.descripcion ?? null, data.precio ?? null, data.duracion ?? null, id],
+    );
+    return rows[0] ? toDTO(rows[0]) : null;
 }

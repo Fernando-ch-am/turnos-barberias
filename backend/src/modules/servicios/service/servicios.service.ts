@@ -1,5 +1,5 @@
 import { AppError } from '../../../shared/errors/AppError';
-import type { CrearServicioDTO, ServicioResponseDTO } from '../dto/servicios.dto';
+import type {CrearServicioDTO,EditarServicioDTO,ServicioResponseDTO,} from '../dto/servicios.dto';
 import * as serviciosRepo from '../repository/servicios.repository';
 
 async function verificarDuenoDePeluqueria(peluqueriaId: number, usuarioId: number): Promise<void> {
@@ -33,4 +33,20 @@ export async function obtenerServicio(id: number): Promise<ServicioResponseDTO> 
     if (!servicio || !servicio.activo) throw AppError.notFound('El servicio no existe');
 
     return servicio;
+}
+
+export async function editarServicio(
+    usuarioId: number,
+    id: number,
+    data: EditarServicioDTO,
+): Promise<ServicioResponseDTO> {
+    const existente = await serviciosRepo.buscarPorId(id);
+    if (!existente) throw AppError.notFound('El servicio no existe');
+
+    await verificarDuenoDePeluqueria(existente.peluqueriaId, usuarioId);
+
+    const actualizado = await serviciosRepo.actualizar(id, data);
+    if (!actualizado) throw AppError.notFound('El servicio no existe');
+
+    return actualizado;
 }
