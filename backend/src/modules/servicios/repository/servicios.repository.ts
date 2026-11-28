@@ -55,3 +55,18 @@ export async function buscarDuenoDePeluqueria(
     return rows[0] ? { usuarioId: rows[0].usuario_id } : null;
 }
 
+export async function listarActivosPorPeluqueria(
+    peluqueriaId: number,
+): Promise<ServicioResponseDTO[]> {
+    const { rows } = await pool.query<ServicioRow>(
+    `SELECT id, nombre, descripcion, precio, duracion,
+            (activo IS NOT FALSE) AS activo,
+            peluqueria_id
+        FROM servicio
+        WHERE peluqueria_id = $1
+            AND activo IS NOT FALSE
+        ORDER BY nombre`,
+    [peluqueriaId],
+    );
+    return rows.map(toDTO);
+}

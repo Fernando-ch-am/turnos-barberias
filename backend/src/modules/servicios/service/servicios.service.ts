@@ -18,3 +18,12 @@ export async function crearServicio(
     await verificarDuenoDePeluqueria(data.peluqueriaId, usuarioId);
     return serviciosRepo.crear(data);
 }
+
+export async function listarServiciosDePeluqueria(
+    peluqueriaId: number,
+): Promise<ServicioResponseDTO[]> {
+    const peluqueria = await serviciosRepo.buscarDuenoDePeluqueria(peluqueriaId);
+    if (!peluqueria) throw AppError.notFound('La peluquería no existe');
+
+    return serviciosRepo.listarActivosPorPeluqueria(peluqueriaId);
+}

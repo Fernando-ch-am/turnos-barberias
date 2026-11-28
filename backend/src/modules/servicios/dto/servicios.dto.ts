@@ -21,3 +21,7 @@ export interface ServicioResponseDTO {
     activo: boolean;
     peluqueriaId: number;
 }
+
+export const peluqueriaIdParamSchema = z.object({
+    peluqueriaId: z.coerce.number().int().positive(),
+});

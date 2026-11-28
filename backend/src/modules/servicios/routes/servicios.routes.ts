@@ -6,6 +6,8 @@ import * as controller from '../controller/servicios.controller';
 
 export const serviciosRouter = Router();
 
+serviciosRouter.get('/peluqueria/:peluqueriaId', controller.listarPorPeluqueria);
+
 serviciosRouter.post(
     '/',
     requireAuth,
