@@ -30,3 +30,12 @@ export async function editar(req: Request, res: Response) {
 
     res.json(await serviciosService.editarServicio(req.user.id, id, req.body));
 }
+
+export async function desactivar(req: Request, res: Response) {
+    if (!req.user) throw AppError.unauthorized();
+
+    const { id } = idParamSchema.parse(req.params);
+
+    await serviciosService.desactivarServicio(req.user.id, id);
+    res.status(204).send();
+}

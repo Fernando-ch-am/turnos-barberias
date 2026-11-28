@@ -25,3 +25,5 @@ serviciosRouter.patch(
     validate({ body: editarServicioSchema }),
     controller.editar,
 );
+
+serviciosRouter.delete('/:id', requireAuth, requireRole('profesional'), controller.desactivar);

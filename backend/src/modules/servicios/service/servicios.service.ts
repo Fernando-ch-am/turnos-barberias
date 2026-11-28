@@ -50,3 +50,12 @@ export async function editarServicio(
 
     return actualizado;
 }
+
+export async function desactivarServicio(usuarioId: number, id: number): Promise<void> {
+    const existente = await serviciosRepo.buscarPorId(id);
+    if (!existente) throw AppError.notFound('El servicio no existe');
+
+    await verificarDuenoDePeluqueria(existente.peluqueriaId, usuarioId);
+
+    await serviciosRepo.desactivar(id);
+}

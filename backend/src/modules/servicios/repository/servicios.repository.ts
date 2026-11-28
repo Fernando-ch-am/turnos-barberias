@@ -88,3 +88,7 @@ export async function actualizar(
     );
     return rows[0] ? toDTO(rows[0]) : null;
 }
+
+export async function desactivar(id: number): Promise<void> {
+    await pool.query(`UPDATE servicio SET activo = false WHERE id = $1`, [id]);
+}
