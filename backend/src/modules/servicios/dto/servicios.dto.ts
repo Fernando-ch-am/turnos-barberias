@@ -1,0 +1,23 @@
+import { z } from 'zod';
+
+export const DESCRIPCION_MAX = 45;
+
+export const crearServicioSchema = z.object({
+    nombre: z.string().trim().min(1).max(45),
+    descripcion: z.string().trim().max(DESCRIPCION_MAX).optional(),
+    precio: z.number().positive(),
+    duracion: z.number().int().positive(),
+    peluqueriaId: z.number().int().positive(),
+});
+
+export type CrearServicioDTO = z.infer<typeof crearServicioSchema>;
+
+export interface ServicioResponseDTO {
+    id: number;
+    nombre: string;
+    descripcion: string | null;
+    precio: number;
+    duracion: number;
+    activo: boolean;
+    peluqueriaId: number;
+}
