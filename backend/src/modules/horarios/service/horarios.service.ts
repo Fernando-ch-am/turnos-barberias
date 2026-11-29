@@ -28,3 +28,12 @@ export async function crearHorario(
     return horariosRepo.crear(client, data);
     });
 }
+
+export async function listarHorariosDePeluqueria(
+    peluqueriaId: number,
+): Promise<HorarioResponseDTO[]> {
+    const peluqueria = await horariosRepo.buscarDuenoDePeluqueria(peluqueriaId);
+    if (!peluqueria) throw AppError.notFound('La peluquería no existe');
+
+    return horariosRepo.listarPorPeluqueria(peluqueriaId);
+}

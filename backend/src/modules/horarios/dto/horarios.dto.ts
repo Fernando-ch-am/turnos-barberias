@@ -24,3 +24,7 @@ export interface HorarioResponseDTO {
     horarioInicio: string;
     horarioFin: string;
 }
+
+export const peluqueriaIdParamSchema = z.object({
+    peluqueriaId: z.coerce.number().int().positive(),
+});

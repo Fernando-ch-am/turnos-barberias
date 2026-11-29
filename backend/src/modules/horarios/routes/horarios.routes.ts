@@ -6,6 +6,8 @@ import * as controller from '../controller/horarios.controller';
 
 export const horariosRouter = Router();
 
+horariosRouter.get('/peluqueria/:peluqueriaId', controller.listarPorPeluqueria);
+
 horariosRouter.post(
     '/',
     requireAuth,
