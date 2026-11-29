@@ -80,3 +80,12 @@ export async function editarHorario(
         return actualizado;
     });
 }
+
+export async function borrarHorario(usuarioId: number, id: number): Promise<void> {
+    const existente = await horariosRepo.buscarPorId(id);
+    if (!existente) throw AppError.notFound('El horario no existe');
+
+    await verificarDuenoDePeluqueria(existente.peluqueriaId, usuarioId);
+
+    await horariosRepo.borrar(id);
+}

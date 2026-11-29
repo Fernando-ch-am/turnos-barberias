@@ -24,3 +24,5 @@ horariosRouter.patch(
     validate({ body: editarHorarioSchema }),
     controller.editar,
 );
+
+horariosRouter.delete('/:id', requireAuth, requireRole('profesional'), controller.borrar);

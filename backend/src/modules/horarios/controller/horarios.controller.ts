@@ -24,3 +24,12 @@ export async function editar(req: Request, res: Response) {
 
     res.json(await horariosService.editarHorario(req.user.id, id, req.body));
 }
+
+export async function borrar(req: Request, res: Response) {
+    if (!req.user) throw AppError.unauthorized();
+
+    const { id } = idParamSchema.parse(req.params);
+
+    await horariosService.borrarHorario(req.user.id, id);
+    res.status(204).send();
+}

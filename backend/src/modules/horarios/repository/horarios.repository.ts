@@ -112,3 +112,7 @@ export async function actualizar(
     );
     return rows[0] ? toDTO(rows[0]) : null;
 }
+
+export async function borrar(id: number): Promise<void> {
+    await pool.query(`DELETE FROM horario WHERE id = $1`, [id]);
+}
