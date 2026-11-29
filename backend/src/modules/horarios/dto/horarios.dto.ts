@@ -28,3 +28,15 @@ export interface HorarioResponseDTO {
 export const peluqueriaIdParamSchema = z.object({
     peluqueriaId: z.coerce.number().int().positive(),
 });
+export const idParamSchema = z.object({
+    id: z.coerce.number().int().positive(),
+});
+
+export const editarHorarioSchema = horarioBaseSchema
+    .omit({ peluqueriaId: true })
+    .partial()
+    .refine((datos) => Object.keys(datos).length > 0, {
+        message: 'Tenés que enviar al menos un campo para editar',
+    });
+
+export type EditarHorarioDTO = z.infer<typeof editarHorarioSchema>;

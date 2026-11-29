@@ -1,7 +1,8 @@
 import type { Request, Response } from 'express';
 import { AppError } from '../../../shared/errors/AppError';
 import * as horariosService from '../service/horarios.service';
-import { peluqueriaIdParamSchema } from '../dto/horarios.dto';
+import { idParamSchema, peluqueriaIdParamSchema } from '../dto/horarios.dto';
+
 
 export async function crear(req: Request, res: Response) {
     if (!req.user) throw AppError.unauthorized();
@@ -14,4 +15,12 @@ export async function listarPorPeluqueria(req: Request, res: Response) {
     const { peluqueriaId } = peluqueriaIdParamSchema.parse(req.params);
 
     res.json(await horariosService.listarHorariosDePeluqueria(peluqueriaId));
+}
+
+export async function editar(req: Request, res: Response) {
+    if (!req.user) throw AppError.unauthorized();
+
+    const { id } = idParamSchema.parse(req.params);
+
+    res.json(await horariosService.editarHorario(req.user.id, id, req.body));
 }

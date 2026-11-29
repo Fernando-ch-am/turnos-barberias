@@ -97,3 +97,18 @@ export async function buscarDuenoDePeluqueria(
     );
     return rows[0] ? { usuarioId: rows[0].usuario_id } : null;
 }
+
+export async function actualizar(
+    client: PoolClient,
+    id: number,
+    franja: { dia: number; horarioInicio: string; horarioFin: string },
+    ): Promise<HorarioResponseDTO | null> {
+    const { rows } = await client.query<HorarioRow>(
+        `UPDATE horario
+        SET dia = $1, horario_inicio = $2, horario_fin = $3
+        WHERE id = $4
+        RETURNING ${COLUMNAS}`,
+        [franja.dia, franja.horarioInicio, franja.horarioFin, id],
+    );
+    return rows[0] ? toDTO(rows[0]) : null;
+}
