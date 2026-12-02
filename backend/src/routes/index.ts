@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { pool } from '../config/db';
+import { horariosRouter } from '../modules/horarios/routes/horarios.routes';
 import { resenasRouter } from '../modules/resenas/routes/resenas.routes';
 import { turnosRouter } from '../modules/turnos/routes/turnos.routes';
 import { serviciosRouter } from '../modules/servicios/routes/servicios.routes';
+
 
 export const apiRouter = Router();
 
@@ -19,6 +21,8 @@ apiRouter.get('/health/db', async (_req, res) => {
 // Cada módulo monta su router acá. Ejemplo:
 //   import { serviciosRouter } from '../modules/servicios/routes/servicios.routes';
 //   apiRouter.use('/servicios', serviciosRouter);
+apiRouter.use('/horarios', horariosRouter);
 apiRouter.use('/turnos', turnosRouter);
 apiRouter.use('/resenas', resenasRouter);
+
 apiRouter.use('/servicios', serviciosRouter);
