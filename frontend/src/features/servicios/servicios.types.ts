@@ -1,4 +1,4 @@
-export const DESCRIPCION_MAX = 45;
+export const DESCRIPCION_MAX = 255;
 
 export interface Servicio {
     id: number;

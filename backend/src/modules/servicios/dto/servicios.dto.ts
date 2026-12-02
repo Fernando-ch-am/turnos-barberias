@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const DESCRIPCION_MAX = 45;
+export const DESCRIPCION_MAX = 255;
 
 export const crearServicioSchema = z.object({
     nombre: z.string().trim().min(1).max(45),
