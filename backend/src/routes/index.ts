@@ -6,6 +6,7 @@ import { turnosRouter } from '../modules/turnos/routes/turnos.routes';
 import { serviciosRouter } from '../modules/servicios/routes/servicios.routes';
 import { authRouter } from '../modules/auth/routes/auth.routes';
 import { usuariosRouter } from '../modules/usuarios/routes/usuarios.routes';
+import { establecimientosRouter } from '../modules/establecimientos/routes/establecimientos.routes';
 
 
 export const apiRouter = Router();
@@ -29,3 +30,4 @@ apiRouter.use('/resenas', resenasRouter);
 apiRouter.use('/servicios', serviciosRouter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/usuarios', usuariosRouter);
+apiRouter.use('/establecimientos', establecimientosRouter);
