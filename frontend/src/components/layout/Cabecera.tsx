@@ -15,6 +15,7 @@ export function Cabecera() {
           Turnos Barberías
         </Link>
         <nav className="cabecera__nav">
+          <Link href="/peluquerias">Barberías</Link>
           {rol === 'cliente' && <Link href="/mis-turnos">Mis turnos</Link>}
           {rol === 'profesional' && <Link href="/agenda">Agenda</Link>}
           {rol === 'profesional' && <Link href="/mi-establecimiento">Mi establecimiento</Link>}
