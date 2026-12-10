@@ -17,6 +17,7 @@ export function Cabecera() {
         <nav className="cabecera__nav">
           {rol === 'cliente' && <Link href="/mis-turnos">Mis turnos</Link>}
           {rol === 'profesional' && <Link href="/agenda">Agenda</Link>}
+          {sesion && <Link href="/perfil">Mi perfil</Link>}
         </nav>
         {sesion ? (
           <span className="cabecera__usuario">
