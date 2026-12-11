@@ -26,7 +26,7 @@ const toDTO = (row: UsuarioRow): UsuarioResponseDTO => ({
 
 export async function buscarPorEmail(email: string): Promise<UsuarioConHash | null> {
     const { rows } = await pool.query<UsuarioConHashRow>(
-        `SELECT id, nombre, email, rol, "contraseña" AS contrasena_hash
+        `SELECT id, nombre, email, rol, contrasena AS contrasena_hash
         FROM usuario
         WHERE email = $1`,
         [email],
@@ -44,7 +44,7 @@ export async function crear(data: {
     rol: Rol;
 }): Promise<UsuarioResponseDTO> {
     const { rows } = await pool.query<UsuarioRow>(
-        `INSERT INTO usuario (nombre, email, "contraseña", rol)
+        `INSERT INTO usuario (nombre, email, contrasena, rol)
         VALUES ($1, $2, $3, $4)
         RETURNING id, nombre, email, rol`,
         [data.nombre, data.email, data.contrasenaHash, data.rol],
