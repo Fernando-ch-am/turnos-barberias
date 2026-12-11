@@ -24,9 +24,17 @@ export function Cabecera() {
         {sesion ? (
           <span className="cabecera__usuario">
             {sesion.usuario.nombre} ·{' '}
-            <Link href="/" onClick={() => cerrarSesion()}>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                cerrarSesion();
+                // Recarga completa para que la cabecera lea la sesión vacía
+                window.location.href = '/';
+              }}
+            >
               salir
-            </Link>
+            </a>
           </span>
         ) : (
           <span className="cabecera__usuario">
