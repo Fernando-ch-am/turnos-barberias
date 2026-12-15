@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { cerrarSesion, useSesion } from '@/lib/session';
 
 // Barra superior. Muestra los links según el rol de la sesión.
-// (Integrante 2 puede reemplazarla o ampliarla con login/registro.)
 export function Cabecera() {
   const { sesion } = useSesion();
   const rol = sesion?.usuario.rol;
@@ -16,15 +15,30 @@ export function Cabecera() {
           Turnos Barberías
         </Link>
         <nav className="cabecera__nav">
+          <Link href="/peluquerias">Barberías</Link>
           {rol === 'cliente' && <Link href="/mis-turnos">Mis turnos</Link>}
           {rol === 'profesional' && <Link href="/agenda">Agenda</Link>}
+          {rol === 'profesional' && <Link href="/mi-establecimiento">Mi establecimiento</Link>}
+          {sesion && <Link href="/perfil">Mi perfil</Link>}
         </nav>
-        {sesion && (
+        {sesion ? (
           <span className="cabecera__usuario">
             {sesion.usuario.nombre} ·{' '}
-            <Link href="/" onClick={() => cerrarSesion()}>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                cerrarSesion();
+                // Recarga completa para que la cabecera lea la sesión vacía
+                window.location.href = '/';
+              }}
+            >
               salir
-            </Link>
+            </a>
+          </span>
+        ) : (
+          <span className="cabecera__usuario">
+            <Link href="/login">Ingresar</Link> · <Link href="/registro">Registrarse</Link>
           </span>
         )}
       </div>

@@ -34,6 +34,11 @@ export function leerSesion(): Sesion | null {
   }
 }
 
+export function guardarSesion(token: string, usuario: Usuario): void {
+  localStorage.setItem(CLAVE_TOKEN, token);
+  localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+}
+
 export function cerrarSesion(): void {
   localStorage.removeItem(CLAVE_TOKEN);
   localStorage.removeItem(CLAVE_USUARIO);
