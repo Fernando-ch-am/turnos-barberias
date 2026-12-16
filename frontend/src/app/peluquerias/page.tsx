@@ -31,6 +31,7 @@ export default function PeluqueriasPage() {
                 <p className="aviso aviso--info">Todavía no hay barberías registradas.</p>
             )}
 
+            <div className="rejilla">
             {establecimientos?.map((e) => (
                 <article key={e.id} className="tarjeta">
                     <h2 className="tarjeta__titulo">{e.nombre}</h2>
@@ -46,6 +47,7 @@ export default function PeluqueriasPage() {
                     </div>
                 </article>
             ))}
+            </div>
         </main>
     );
 }

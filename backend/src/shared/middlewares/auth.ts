@@ -5,12 +5,13 @@ import type { Rol } from '../../types/express';
 import { AppError } from '../errors/AppError';
 
 /**
- * TEMPORAL — Este archivo lo reemplaza o amplía el módulo `auth` (Integrante 2).
- * Está acá para que turnos y reseñas se puedan usar y probar sin esperar el login.
+ * Middlewares de autenticación y autorización compartidos por todos los módulos.
  *
- * Contrato que tiene que respetar el login:
+ * Contrato con el módulo `auth` (registro y login), que es quien emite el token:
  *   - El JWT se firma con JWT_SECRET y lleva en el payload { id: number, rol: 'cliente' | 'profesional' }.
  *   - El cliente lo manda en el header:  Authorization: Bearer <token>
+ *
+ * `requireAuth` deja el usuario en `req.user`; `requireRole` restringe por rol.
  */
 export const requireAuth: RequestHandler = (req, _res, next) => {
   const header = req.headers.authorization;

@@ -1,135 +1,88 @@
--- Script migrado a PostgreSQL — Turnos Barberías
--- Cambios respecto a la versión MySQL:
---   - Sin SET @OLD_... (son variables de sesión propias de MySQL)
---   - Sin CREATE SCHEMA / USE (se usa el schema "public" por defecto de Postgres/Supabase)
---   - AUTO_INCREMENT -> GENERATED ALWAYS AS IDENTITY
---   - Sin backticks alrededor de nombres (no hacen falta en Postgres)
---   - TINYINT -> BOOLEAN (campo "activo")
---   - Sin ENGINE = InnoDB (no existe en Postgres)
---   - Los INDEX inline de MySQL pasan a CREATE INDEX separados al final
- 
--- -----------------------------------------------------
--- Table usuario
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS usuario (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  email VARCHAR(45) NOT NULL,
-  nombre VARCHAR(45) NOT NULL,
-  contraseña VARCHAR(255) NOT NULL,
-  rol VARCHAR(45) NOT NULL,
-  PRIMARY KEY (id),
-  UNIQUE (email)
+-- Turnos Barberías — esquema de la base de datos (PostgreSQL / Supabase)
+-- Refleja el estado final tras las migraciones 001 a 004 (docs/migraciones).
+-- En una base vacía alcanza con ejecutar este archivo completo.
+
+BEGIN;
+
+CREATE TABLE public.usuario (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  email character varying NOT NULL UNIQUE,
+  nombre character varying NOT NULL,
+  contrasena character varying NOT NULL,
+  rol character varying NOT NULL
+    CONSTRAINT usuario_rol_valido CHECK (rol IN ('cliente', 'profesional')),
+  CONSTRAINT usuario_pkey PRIMARY KEY (id)
 );
- 
--- -----------------------------------------------------
--- Table peluqueria
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS peluqueria (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  nombre_p VARCHAR(45) NOT NULL,
-  descripcion VARCHAR(45) NOT NULL,
-  telefono VARCHAR(45) NOT NULL,
-  direccion VARCHAR(45) NOT NULL,
-  usuario_id INT,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_peluqueria_usuario
-    FOREIGN KEY (usuario_id)
-    REFERENCES usuario (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
+
+CREATE TABLE public.peluqueria (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  nombre_p character varying NOT NULL,
+  descripcion character varying NOT NULL,
+  telefono character varying NOT NULL,
+  direccion character varying NOT NULL,
+  usuario_id integer,
+  activo boolean NOT NULL DEFAULT true,
+  CONSTRAINT peluqueria_pkey PRIMARY KEY (id),
+  CONSTRAINT fk_peluqueria_usuario FOREIGN KEY (usuario_id) REFERENCES public.usuario(id)
 );
- 
-CREATE INDEX IF NOT EXISTS fk_peluqueria_usuario_idx ON peluqueria (usuario_id);
- 
--- -----------------------------------------------------
--- Table servicio
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS servicio (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  nombre VARCHAR(45),
-  descripcion VARCHAR(45),
-  precio DOUBLE PRECISION,
-  duracion INT,
-  activo BOOLEAN,
-  peluqueria_id INT,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_servicio_peluqueria
-    FOREIGN KEY (peluqueria_id)
-    REFERENCES peluqueria (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
+
+CREATE TABLE public.servicio (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  nombre character varying,
+  descripcion character varying,
+  precio double precision CONSTRAINT servicio_precio_positivo CHECK (precio > 0),
+  duracion integer CONSTRAINT servicio_duracion_positiva CHECK (duracion > 0),
+  activo boolean DEFAULT true,
+  peluqueria_id integer,
+  CONSTRAINT servicio_pkey PRIMARY KEY (id),
+  CONSTRAINT fk_servicio_peluqueria FOREIGN KEY (peluqueria_id) REFERENCES public.peluqueria(id)
 );
- 
-CREATE INDEX IF NOT EXISTS fk_servicio_peluqueria_idx ON servicio (peluqueria_id);
- 
--- -----------------------------------------------------
--- Table horario
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS horario (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  peluqueria_id INT,
-  dia INT,
-  horario_inicio TIME,
-  horario_fin TIME,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_horario_peluqueria
-    FOREIGN KEY (peluqueria_id)
-    REFERENCES peluqueria (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
+
+CREATE TABLE public.horario (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  peluqueria_id integer,
+  dia integer CONSTRAINT horario_dia_valido CHECK (dia BETWEEN 1 AND 7),
+  horario_inicio time without time zone,
+  horario_fin time without time zone,
+  CONSTRAINT horario_pkey PRIMARY KEY (id),
+  CONSTRAINT fk_horario_peluqueria FOREIGN KEY (peluqueria_id) REFERENCES public.peluqueria(id),
+  CONSTRAINT horario_inicio_antes_de_fin CHECK (horario_inicio < horario_fin)
 );
- 
-CREATE INDEX IF NOT EXISTS fk_horario_peluqueria_idx ON horario (peluqueria_id);
- 
--- -----------------------------------------------------
--- Table turno
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS turno (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  fecha DATE,
-  horario_inicio TIME,
-  horario_fin TIME,
-  estado VARCHAR(45),
-  usuario_id INT,
-  peluqueria_id INT,
-  servicio_id INT,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_turno_servicio
-    FOREIGN KEY (servicio_id)
-    REFERENCES servicio (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
-  CONSTRAINT fk_turno_usuario
-    FOREIGN KEY (usuario_id)
-    REFERENCES usuario (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
-  CONSTRAINT fk_turno_peluqueria
-    FOREIGN KEY (peluqueria_id)
-    REFERENCES peluqueria (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
+
+CREATE TABLE public.turno (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  fecha date,
+  horario_inicio time without time zone,
+  horario_fin time without time zone,
+  estado character varying
+    CONSTRAINT turno_estado_valido CHECK (estado IN ('pendiente', 'confirmado', 'cancelado', 'completado')),
+  usuario_id integer,
+  peluqueria_id integer,
+  servicio_id integer,
+  CONSTRAINT turno_pkey PRIMARY KEY (id),
+  CONSTRAINT fk_turno_servicio FOREIGN KEY (servicio_id) REFERENCES public.servicio(id),
+  CONSTRAINT fk_turno_usuario FOREIGN KEY (usuario_id) REFERENCES public.usuario(id),
+  CONSTRAINT fk_turno_peluqueria FOREIGN KEY (peluqueria_id) REFERENCES public.peluqueria(id),
+  CONSTRAINT turno_horario_valido CHECK (horario_inicio < horario_fin)
 );
- 
-CREATE INDEX IF NOT EXISTS fk_turno_servicio_idx ON turno (servicio_id);
-CREATE INDEX IF NOT EXISTS fk_turno_usuario_idx ON turno (usuario_id);
-CREATE INDEX IF NOT EXISTS fk_turno_peluqueria_idx ON turno (peluqueria_id);
- 
--- -----------------------------------------------------
--- Table reseña
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS reseña (
-  id INT GENERATED ALWAYS AS IDENTITY,
-  turno_id INT,
-  calificacion INT,
-  comentario VARCHAR(45),
-  PRIMARY KEY (id),
-  CONSTRAINT fk_resena_turno
-    FOREIGN KEY (turno_id)
-    REFERENCES turno (id)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
+
+CREATE TABLE public.resena (
+  id integer GENERATED ALWAYS AS IDENTITY NOT NULL,
+  turno_id integer,
+  calificacion integer CONSTRAINT resena_calificacion_valida CHECK (calificacion BETWEEN 1 AND 5),
+  comentario character varying,
+  CONSTRAINT resena_pkey PRIMARY KEY (id),
+  CONSTRAINT fk_resena_turno FOREIGN KEY (turno_id) REFERENCES public.turno(id)
 );
- 
-CREATE INDEX IF NOT EXISTS fk_resena_turno_idx ON reseña (turno_id);
- 
+
+-- Índices
+CREATE UNIQUE INDEX ux_peluqueria_usuario ON public.peluqueria (usuario_id);
+CREATE UNIQUE INDEX ux_resena_turno ON public.resena (turno_id);
+CREATE INDEX ix_turno_peluqueria_fecha ON public.turno (peluqueria_id, fecha);
+-- Respaldo contra doble reserva con el mismo inicio; el solapamiento real
+-- lo controla el service con pg_advisory_xact_lock.
+CREATE UNIQUE INDEX ux_turno_peluqueria_inicio
+  ON public.turno (peluqueria_id, fecha, horario_inicio)
+  WHERE estado <> 'cancelado';
+
+COMMIT;

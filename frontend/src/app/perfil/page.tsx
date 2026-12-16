@@ -71,7 +71,7 @@ export default function PerfilPage() {
 
     if (cargando) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--info">Cargando…</p>
             </main>
         );
@@ -79,7 +79,7 @@ export default function PerfilPage() {
 
     if (!sesion) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--info">
                     Iniciá sesión para ver tu perfil. <Link href="/login">Ingresar</Link>
                 </p>
@@ -88,7 +88,7 @@ export default function PerfilPage() {
     }
 
     return (
-        <main className="contenedor">
+        <main className="contenedor contenedor--angosto">
             <h1 className="titulo-pagina">Mi perfil</h1>
 
             {error && <div className="aviso aviso--error">{error}</div>}

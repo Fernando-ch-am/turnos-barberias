@@ -129,7 +129,7 @@ export default function MiEstablecimientoPage() {
 
     if (cargando) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--info">Cargando…</p>
             </main>
         );
@@ -137,7 +137,7 @@ export default function MiEstablecimientoPage() {
 
     if (!sesion) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--info">
                     Iniciá sesión para administrar tu establecimiento. <Link href="/login">Ingresar</Link>
                 </p>
@@ -147,7 +147,7 @@ export default function MiEstablecimientoPage() {
 
     if (!esProfesional) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--error">Esta pantalla es solo para cuentas de profesional.</p>
             </main>
         );
@@ -155,14 +155,14 @@ export default function MiEstablecimientoPage() {
 
     if (cargandoDatos) {
         return (
-            <main className="contenedor">
+            <main className="contenedor contenedor--angosto">
                 <p className="aviso aviso--info">Cargando…</p>
             </main>
         );
     }
 
     return (
-        <main className="contenedor">
+        <main className="contenedor contenedor--angosto">
             <h1 className="titulo-pagina">
                 {establecimiento ? 'Mi establecimiento' : 'Registrar mi establecimiento'}
             </h1>

@@ -154,7 +154,7 @@ function Reservar() {
 
 export default function ReservarPage() {
   return (
-    <main className="contenedor">
+    <main className="contenedor contenedor--angosto">
       {/* useSearchParams necesita Suspense para que `next build` no falle */}
       <Suspense fallback={<p className="aviso aviso--info">Cargando…</p>}>
         <Reservar />

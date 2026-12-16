@@ -84,7 +84,7 @@ function NuevaResena() {
 
 export default function NuevaResenaPage() {
   return (
-    <main className="contenedor">
+    <main className="contenedor contenedor--angosto">
       <Suspense fallback={<p className="aviso aviso--info">Cargando…</p>}>
         <NuevaResena />
       </Suspense>

@@ -2,11 +2,15 @@
 
 Plataforma web para la gestión y reserva de turnos en peluquerías y barberías.
 
-**Estado del proyecto:** Propuesta inicial — 1.ª Entrega del Trabajo Final Integrador
+**Estado del proyecto:** Entrega final — Trabajo Final Integrador
 **Modalidad:** Desarrollo web Full Stack
 **Equipo:** Fernando Chacón, Elias Carulla, Nicolás González
-**Fecha de esta entrega:** 30/08/2026
-**Fecha estimada de entrega final:** 14/11/2026
+
+## Enlaces
+
+- **Video de presentación:** [completar]
+- **Aplicación desplegada (frontend):** [completar]
+- **API desplegada (backend):** [completar]
 
 ---
 
@@ -272,7 +276,7 @@ turnos-barberias/
 
 **Requisitos:** Node.js 20 o superior (ver `.nvmrc`) y una base PostgreSQL (Supabase).
 
-1. **Base de datos:** ejecutar `docs/schema.sql` en el SQL Editor de Supabase.
+1. **Base de datos:** en el SQL Editor de Supabase, ejecutar `docs/schema.sql` y después, en orden, las migraciones de `docs/migraciones/` (001 a 004).
 2. **Backend:**
    ```bash
    cd backend
@@ -289,6 +293,18 @@ turnos-barberias/
    npm run dev              # http://localhost:3000
    ```
 
+**Variables de entorno principales**
+
+| Dónde | Variable | Para qué sirve |
+| --- | --- | --- |
+| `backend/.env` | `DATABASE_URL` | Conexión a PostgreSQL (Supabase) |
+| `backend/.env` | `DB_SSL` | `true` en Supabase |
+| `backend/.env` | `JWT_SECRET` | Firma de los tokens (mínimo 16 caracteres) |
+| `backend/.env` | `CORS_ORIGIN` | Origen(es) permitidos del frontend, separados por coma |
+| `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | URL base de la API (por defecto `http://localhost:4000/api`) |
+
+**Comprobaciones:** `npm run typecheck` en `backend` y en `frontend`. Para un despliegue, `npm run build` y `npm start` en cada uno.
+
 Los archivos `.env` no se commitean: solo se versionan los `.env.example`. La organización interna de cada capa está documentada en `backend/src/modules/README.md` y `frontend/src/features/README.md`.
 
 ## 13. Gestión del proyecto
@@ -297,7 +313,15 @@ El desarrollo se organizará utilizando Git, GitHub y GitHub Projects, con ramas
 
 ## 14. Estado del proyecto
 
-Actualmente el proyecto se encuentra en etapa de propuesta y planificación (1.ª Entrega). Las decisiones de arquitectura, modelo de datos y alcance definitivo podrán ajustarse durante la 2.ª Entrega, en conjunto con el tutor.
+Los siete módulos del MVP (auth, usuarios, establecimientos, servicios, horarios, turnos y reseñas) están implementados en el backend y en el frontend.
+
+**Medidas de seguridad:**
+- Límite de intentos: login (10 fallidos cada 15 min por IP) y registro (5 por hora por IP), con respuesta 429.
+
+**Limitaciones conocidas:**
+- El token de sesión se guarda en `localStorage` del navegador.
+- Cualquier persona puede registrarse con el rol de profesional.
+- No hay tests automáticos.
 
 ## Licencia
 

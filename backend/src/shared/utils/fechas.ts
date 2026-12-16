@@ -10,7 +10,7 @@
 
 // Zona horaria del negocio. Argentina no usa horario de verano (siempre UTC-3).
 // El servidor en Render/Railway corre en UTC, por eso "ahora" se calcula acá y no con la hora del servidor.
-export const ZONA_HORARIA = 'America/Argentina/Ushuaia';
+export const ZONA_HORARIA = 'America/Argentina/Buenos_Aires';
 
 /** 'HH:MM' -> minutos desde las 00:00. */
 export function horaAMinutos(hora: string): number {

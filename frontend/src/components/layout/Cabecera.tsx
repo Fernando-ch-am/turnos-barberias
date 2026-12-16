@@ -24,7 +24,7 @@ export function Cabecera() {
         {sesion ? (
           <span className="cabecera__usuario">
             {sesion.usuario.nombre} ·{' '}
-            <a
+            <Link
               href="/"
               onClick={(e) => {
                 e.preventDefault();
@@ -34,7 +34,7 @@ export function Cabecera() {
               }}
             >
               salir
-            </a>
+            </Link>
           </span>
         ) : (
           <span className="cabecera__usuario">

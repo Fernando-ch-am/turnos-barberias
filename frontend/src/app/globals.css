@@ -65,9 +65,21 @@ a {
 
 /* ---------- Estructura ---------- */
 .contenedor {
-  max-width: 44rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 4rem;
+}
+
+/* Formularios y pantallas de un solo paso: columna angosta */
+.contenedor--angosto {
+  max-width: 36rem;
+}
+
+/* Listados de tarjetas en grilla */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1rem;
 }
 
 .cabecera {
@@ -76,7 +88,7 @@ a {
 }
 
 .cabecera__interior {
-  max-width: 44rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 0.75rem 1rem;
   display: flex;

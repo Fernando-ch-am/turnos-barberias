@@ -2,13 +2,11 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { ApiError } from '@/lib/api';
 import { guardarSesion } from '@/lib/session';
 import { iniciarSesion } from '@/features/auth/auth.api';
 
 export default function LoginPage() {
-    const router = useRouter();
     const [email, setEmail] = useState('');
     const [contrasena, setContrasena] = useState('');
     const [error, setError] = useState<string | null>(null);
@@ -36,7 +34,7 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="contenedor">
+        <main className="contenedor contenedor--angosto">
             <h1 className="titulo-pagina">Iniciar sesión</h1>
 
             {error && <div className="aviso aviso--error">{error}</div>}

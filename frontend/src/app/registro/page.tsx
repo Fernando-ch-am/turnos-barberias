@@ -50,7 +50,7 @@ export default function RegistroPage() {
     }
 
     return (
-        <main className="contenedor">
+        <main className="contenedor contenedor--angosto">
             <h1 className="titulo-pagina">Crear cuenta</h1>
 
             {error && <div className="aviso aviso--error">{error}</div>}
