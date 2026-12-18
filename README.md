@@ -8,9 +8,10 @@ Plataforma web para la gestión y reserva de turnos en peluquerías y barberías
 
 ## Enlaces
 
-- **Video de presentación:** [completar]
-- **Aplicación desplegada (frontend):** [completar]
-- **API desplegada (backend):** [completar]
+- **Video de presentación:** https://drive.google.com/file/d/14tLeSwWGR8f6918yO9dKZwZfL0tFIOMt/view?usp=drive_link
+- **Aplicación desplegada (frontend):** https://turnos-barberias-ten.vercel.app
+- **API desplegada (backend):** https://turnos-barberias.onrender.com/api
+- **Informe final:** [docs/Informe_Final_Turnos_Barberias.docx](docs/Informe_Final_Turnos_Barberias.docx)
 
 ---
 
