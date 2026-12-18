@@ -98,6 +98,9 @@ a {
 }
 
 .cabecera__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--color-text);
@@ -485,4 +488,69 @@ a {
 /* Si la pantalla no pasa ningún botón, no se muestra el contenedor vacío. */
 .tarjeta__acciones:empty {
   display: none;
+}
+
+/* ---------- Portada ---------- */
+.hero {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3.5rem 1rem 3rem;
+}
+
+.hero__titulo {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  max-width: 18ch;
+}
+
+.hero__titulo em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.hero__texto {
+  max-width: 44ch;
+  font-size: 1.05rem;
+  color: var(--color-text-soft);
+  margin: 0;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.seccion {
+  margin-top: 2.5rem;
+}
+
+.seccion__titulo {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.paso__numero {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.lista-simple {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.lista-simple li {
+  margin-bottom: 0.25rem;
 }

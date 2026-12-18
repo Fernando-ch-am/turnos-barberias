@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Logo } from '@/components/ui/Logo';
 import { cerrarSesion, useSesion } from '@/lib/session';
 
 // Barra superior. Muestra los links según el rol de la sesión.
@@ -12,6 +13,7 @@ export function Cabecera() {
     <header className="cabecera">
       <div className="cabecera__interior">
         <Link href="/" className="cabecera__marca">
+          <Logo size={28} />
           Turnos Barberías
         </Link>
         <nav className="cabecera__nav">
